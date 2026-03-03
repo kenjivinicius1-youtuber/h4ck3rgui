@@ -1,0 +1,82 @@
+import tkinter as tk
+from tkinter import scrolledtext
+import random
+
+def build_mega_gui():
+    root = tk.Tk()
+    root.title("h4ck3rgui")
+    root.geometry("1000x750")
+    root.configure(bg="black")
+
+    # --- THE LIME GREEN BORDER ---
+    outer_glow = tk.Frame(root, bg="#32CD32", bd=3)
+    outer_glow.pack(padx=10, pady=10, fill="both", expand=True)
+    
+    internal_space = tk.Frame(outer_glow, bg="black")
+    internal_space.pack(fill="both", expand=True, padx=2, pady=2)
+
+    # HEADER
+    tk.Label(internal_space, text="[ h4ck3rgui : MEGA_CONSOLE_v5 ]", 
+             fg="#32CD32", bg="black", font=("Courier", 24, "bold")).pack(pady=10)
+
+    # --- LIVE DATA FEED (THE CONSOLE) ---
+    console = scrolledtext.ScrolledText(internal_space, height=10, bg="black", fg="#32CD32", 
+                                        font=("Courier", 10), bd=1, relief="flat")
+    console.pack(padx=20, pady=10, fill="x")
+    console.insert(tk.END, ">>> SYSTEM INITIALIZED. 50 NODES DETECTED. READY...\n")
+    console.configure(state="disabled")
+
+    def run_cmd(name):
+        console.configure(state="normal")
+        log_entry = f"> EXEC_CMD: {name} ... STATUS: [SUCCESS] @ ADDR_{random.randint(10000, 99999)}\n"
+        console.insert(tk.END, log_entry)
+        console.see(tk.END)
+        console.configure(state="disabled")
+
+    # --- THE 50 BUTTON GRID ---
+    button_container = tk.Frame(internal_space, bg="black")
+    button_container.pack(pady=10)
+
+    # Professional Hacker Button Style
+    hacker_btn_style = {
+        "fg": "#32CD32", "bg": "black", "activebackground": "#32CD32",
+        "activeforeground": "black", "font": ("Courier", 8, "bold"),
+        "bd": 1, "relief": "ridge", "width": 14, "height": 1
+    }
+
+    # List of 50 unique commands
+    commands = [
+        "BYPASS_FW", "EXTRACT_DB", "SPOOF_IP", "PING_GTWY", "TRACE_DNS",
+        "WIPE_LOGS", "SQL_INJECT", "SSH_ROOT", "PKT_SNIFF", "GHOST_ON",
+        "CLONE_MAC", "BYPASS_2FA", "RAM_LOAD", "AV_DISBL", "FLD_PING",
+        "PORT_SCN", "ZERO_DAY", "OS_OVRIDE", "RSA_DECR", "KERN_DMP",
+        "PROXY_SH", "NET_CRACK", "DATA_LKG", "BIT_MINER", "SCRP_API",
+        "VPN_TUNL", "SAT_LINK", "FRCE_LOGIN", "HID_DIR", "LOG_STLTH",
+        "SYS_BURN", "HEX_EDIT", "CPU_OVER", "MEM_FRAG", "WIFI_JAM",
+        "CELL_TRK", "CCTV_HCK", "GPS_SPOOF", "TOR_NODE", "DNS_PSN",
+        "MAC_FLUD", "ARP_SP_F", "SYN_FLOD", "UDP_DRP", "ROOT_KIT",
+        "MAL_SCAN", "VULN_CHK", "BACKDOOR", "KILL_PRC", "TERMINATE"
+    ]
+
+    # Generating the Grid (10 columns x 5 rows)
+    for index, cmd_text in enumerate(commands):
+        row_idx = index // 10
+        col_idx = index % 10
+        
+        # Make the last button close the program
+        if cmd_text == "TERMINATE":
+            cmd_action = root.destroy
+        else:
+            cmd_action = lambda c=cmd_text: run_cmd(c)
+            
+        btn = tk.Button(button_container, text=f"[{cmd_text}]", **hacker_btn_style, command=cmd_action)
+        btn.grid(row=row_idx, column=col_idx, padx=2, pady=2)
+
+    # FOOTER
+    tk.Label(internal_space, text="50/50 BUTTONS LOADED | LIME_BORDER: ACTIVE", 
+             fg="#32CD32", bg="black", font=("Courier", 10)).pack(side="bottom", pady=15)
+
+    root.mainloop()
+
+if __name__ == "__main__":
+    build_mega_gui()
